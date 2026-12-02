@@ -1,0 +1,37 @@
+{
+  "name": "trackam",
+  "version": "1.0.0",
+  "description": "Trackam - a lightweight Telegram personal expense tracker",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "background": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/background.ps1",
+    "import-key": "tsx src/createImportKey.ts",
+    "webhook": "tsx src/webhook.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsx --test tests/trackam.test.ts tests/bank.test.ts tests/vercel.test.ts tests/daily.test.ts tests/insights.test.ts"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.10",
+    "telegraf": "^4.16.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

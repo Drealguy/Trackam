@@ -1,0 +1,9 @@
+# Only upload what Vercel needs. Everything else, including .env, stays on this computer.
+/*
+!/api
+!/public
+!/src
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vercel.json
