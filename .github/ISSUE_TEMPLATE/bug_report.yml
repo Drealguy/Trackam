@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible problem in Trackam
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include Telegram IDs, bot tokens, Gmail messages, screenshots of real financial records, database credentials, or other private information.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Give the smallest reproducible sequence using test data.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version, deployment method, and relevant operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitised error output
+      description: Remove secrets, IDs, email addresses, and personal/financial data before sharing.
+    validations:
+      required: false
