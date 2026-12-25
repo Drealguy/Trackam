@@ -4,7 +4,7 @@ import { Telegram } from 'telegraf';
 import type { Update } from 'telegraf/types';
 import { createBot } from '../src/bot/index.js';
 import type { ExpenseStore } from '../src/database/expenses.js';
-import { parseAddInput } from '../src/services/addInput.js';
+import { parseAddInput, parseCategory } from '../src/services/addInput.js';
 import { statsMessage, totalsMessage } from '../src/services/messages.js';
 import { createQueue } from '../src/utils/async.js';
 import { lagosDay, lagosMonth, lagosMonthKey } from '../src/utils/dates.js';
@@ -92,6 +92,50 @@ test('reads /add details', () => {
   assert.equal(withoutNote.value.note, null);
   const invalid = ['', '2500', 'food 2500', `5 ${'x'.repeat(31)}`, `5 food ${'x'.repeat(201)}`];
   for (const input of invalid) assert.equal(parseAddInput(input).ok, false, input);
+});
+
+test('enforces parseAddInput length, casing, and empty-note boundaries', () => {
+  const maxCategory = 'C'.repeat(30);
+  const maxCategoryResult = parseAddInput(`500 ${maxCategory} lunch`);
+  assert.deepEqual(maxCategoryResult, {
+    ok: true,
+    value: { amountMinor: 50_000, currency: 'NGN', category: 'c'.repeat(30), note: 'lunch' },
+  });
+
+  const overCategory = parseAddInput(`500 ${'c'.repeat(31)} lunch`);
+  assert.equal(overCategory.ok, false);
+  if (!overCategory.ok) assert.match(overCategory.message, /category to 30 characters/);
+
+  const overSource = parseAddInput(`500 ${'s'.repeat(31)} bonus`, 'income');
+  assert.equal(overSource.ok, false);
+  if (!overSource.ok) assert.match(overSource.message, /source to 30 characters/);
+
+  const maxNote = 'n'.repeat(200);
+  const maxNoteResult = parseAddInput(`1200 Groceries ${maxNote}`);
+  assert.deepEqual(maxNoteResult, {
+    ok: true,
+    value: { amountMinor: 120_000, currency: 'NGN', category: 'groceries', note: maxNote },
+  });
+
+  const overNote = parseAddInput(`1200 Groceries ${'n'.repeat(201)}`);
+  assert.equal(overNote.ok, false);
+  if (!overNote.ok) assert.match(overNote.message, /note to 200 characters/);
+
+  const trailingSpaces = parseAddInput('  750   MiXeD_CaSe   ');
+  assert.deepEqual(trailingSpaces, {
+    ok: true,
+    value: { amountMinor: 75_000, currency: 'NGN', category: 'mixed_case', note: null },
+  });
+});
+
+test('validates parseCategory boundaries and rejects whitespace', () => {
+  assert.equal(parseCategory('Food'), 'food');
+  assert.equal(parseCategory('  TrAnSpOrT  '), 'transport');
+  assert.equal(parseCategory('A'.repeat(30)), 'a'.repeat(30));
+
+  for (const invalid of ['', '   ', '\t\n', 'fast food', 'a\tb', 'a'.repeat(31)]) {
+    assert.equal(parseCategory(invalid), null, JSON.stringify(invalid));
+  }
 });
 
 test('uses Nigerian days and months', () => {
