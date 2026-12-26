@@ -4,6 +4,23 @@ A lightweight Telegram bot for tracking personal expenses.
 
 Trackam records money in and out, in naira and dollars. Use `/add` for expenses, `/income` for money you receive and `/stats` to compare them. Use `/opening` each month to set your opening balance, and `/stats` will show how much should be left. Every day, it sends your expected starting balance at about 7 AM and your stats at about 11 PM, Nigerian time. `/insights` shows your spending patterns over the last 30 days (`/insights week` for 7 days): every category, the time of day and day of the week you spend most, how it compares with the period before, and every spend of ₦15,000 or more. The same insights for the week arrive every Sunday at about 9 PM. It works in private chats, only for approved Telegram users. Send `/help` to see its commands.
 
+## Commands
+
+| Command | What it does | Example |
+| --- | --- | --- |
+| `/start` | Start the bot and see a short introduction. | `/start` |
+| `/help` | Show the list of commands. | `/help` |
+| `/add` | Record an expense. Send the amount, then answer the follow up questions. | `/add` |
+| `/income` | Record money you receive. Send the amount, then answer the follow up questions. | `/income` |
+| `/opening [amount]` | Set your opening balance for the month. | `/opening 50000` |
+| `/stats [today or month]` | Show your stats. Use `today` or `month`, or leave it blank for the default view. | `/stats month` |
+| `/today` | Show today's stats. | `/today` |
+| `/month` | Show this month's stats. | `/month` |
+| `/insights [week]` | Show spending insights for the last 30 days, or for the week with `week`. | `/insights week` |
+| `/recent` | Show your 10 most recent entries. | `/recent` |
+| `/undo` | Undo your last entry. | `/undo` |
+| `/pending` | Answer questions about imported bank transfers that still need details. | `/pending` |
+
 ## Stack
 
 Node.js (LTS), TypeScript, Telegraf, Supabase PostgreSQL, Zod and dotenv.
