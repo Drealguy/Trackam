@@ -50,7 +50,7 @@ The script has read-only access to Gmail. It searches for OPay transfer emails a
 
 To turn off imports, run `stop`. To remove the script's access to Gmail, remove the project from your Google Account's third-party connections.
 
-Only transfers with the subject `Transfer Successful` are supported. If an email's layout changes, the script reports an error instead of guessing.
+Only transfers with the subject `Transfer Successful` are supported. If an email's layout changes, the script reports an error instead of guessing. If imports stop appearing, see the [OPay Gmail import troubleshooting guide](docs/opay-gmail-import-troubleshooting.md).
 
 ## Start with Windows
 
